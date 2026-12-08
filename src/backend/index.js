@@ -36,6 +36,28 @@ app.get('/devices/:id', function(req, res, next) {
     });
 });
 
+app.post('/devices/', function(req, res, next) {
+    var device = req.body;
+    connection.query("INSERT INTO Devices (name,description,state,type) VALUES (?,?,?,?)", [device.name, device.description, device.state, device.type], function(error,respuesta,campos){
+        if(error!=null){
+            res.status(500).send({mensaje:"No funciono la consulta "+error})
+        }else{
+            res.status(200).send(respuesta);
+        }
+    });
+});
+
+app.put('/devices/:id', function(req, res, next) {
+    var device = req.body;
+    connection.query("UPDATE Devices SET name=?, description=?, state=?, type=? WHERE id=?", [device.name, device.description, device.state, device.type, req.params.id], function(error,respuesta,campos){
+        if(error!=null){
+            res.status(500).send({mensaje:"No funciono la consulta "+error})
+        }else{
+            res.status(200).send(respuesta);
+        }
+    });
+});
+
 app.listen(PORT, function(req, res) {
     console.log("NodeJS API running correctly");
 });
