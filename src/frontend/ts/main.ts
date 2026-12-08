@@ -147,7 +147,7 @@ class Main implements EventListenerObject,ResponseListener{
 
     private buscarDevices(): void {
      
-        thisfw.ejecutarRequest("GET", "http://localhost:8000/devices", this); 
+        this.fw.ejecutarRequest("GET", "http://localhost:8000/devices", this); 
        
                
 

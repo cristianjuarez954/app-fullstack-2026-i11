@@ -35,22 +35,6 @@ app.get('/devices/:id', function(req, res, next) {
 
     });
 });
-app.get('/algo',(req,res,next)=>{
-  
-    res.send("<h1>Hola mundo</h1>");
-}) 
-
-app.post('/cambiarEstado',(req,res,next)=>{
-    if(req.body.id!=undefined){
-        
-        console.log(req.body.id);
-
-        console.log(req.body.state);
-        res.send({mensaje:'salio todo bien'});
-    }else{
-        res.status(409).send({mensaje:'No estaba el id'})
-    }
-})
 
 app.listen(PORT, function(req, res) {
     console.log("NodeJS API running correctly");
