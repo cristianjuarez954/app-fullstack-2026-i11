@@ -58,6 +58,16 @@ app.put('/devices/:id', function(req, res, next) {
     });
 });
 
+app.delete('/devices/:id', function(req, res, next) {
+    connection.query("DELETE FROM Devices WHERE id=?", [req.params.id], function(error,respuesta,campos){
+        if(error!=null){
+            res.status(500).send({mensaje:"No funciono la consulta "+error})
+        }else{
+            res.status(200).send(respuesta);
+        }
+    });
+});
+
 app.listen(PORT, function(req, res) {
     console.log("NodeJS API running correctly");
 });
