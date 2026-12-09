@@ -27,7 +27,7 @@
         <!-- Page Body -->
         <div class="container">
             <div class="row">
-                
+
                 <form class="col s12">
                     <h2>Formulario de carga de dispositivos</h2>
                     <div class="row">
@@ -51,13 +51,11 @@
                             </select>
                             <label>Tipo de dispositivo</label>
                         </div>
-                        <div class="switch col s6">
-                            <label>
-                                Off
-                                <input id="state" type="checkbox">
-                                <span class="lever"></span>
-                                On
-                            </label>
+                        <div class="input-field col s6">
+                            <p class="range-field">
+                                <input type="range" id="state" min="0" max="100" />
+                            </p>
+                            <label>Estado del dispositivo</label>
                         </div>
                     </div>
                     <div class="row">
@@ -70,18 +68,21 @@
             </div>
             <div class="row">
                 <div class="col s12 m12 l12 xl12">
-                    <h2>Dispositivos ya cargados</h2>
-                    <ul id="dFormulario" class="collection">
-
-                    </ul>
+                    <h2>Dispositivos ya cargados - V2</h2>
+                    <table class="highlight">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Descripción</th>
+                                <th>Tipo</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dTableBody">     
+                        </tbody>
+                    </table>
                 </div>
             </div>
-            <div class="row">
-                <div class="col s4 m4 l2 xl2">
-                    <button class="btn waves-effect waves-light button-view" name="hello_button" id="btn">Consultar</button>
-                </div>
-            </div>
-
         </div>
     </main>
     <!-- Page Footer -->
