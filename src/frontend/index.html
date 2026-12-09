@@ -29,7 +29,49 @@
         <!-- Page Body -->
         <div class="container">
             <div class="row">
-                <div class="col s6">
+                
+                <form class="col s12">
+                    <h2>Formulario de carga de dispositivos</h2>
+                    <div class="row">
+                        <div class="input-field col s12">
+                            <input id="name" type="text" class="validate">
+                            <label for="name">Nombre</label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="input-field col s12">
+                            <textarea id="description" class="materialize-textarea"></textarea>
+                            <label for="description">Descripción</label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="input-field col s6">
+                            <select>
+                                <option value="" disabled selected>Elija el tipo de dispositivo</option>
+                                <option value="0">Lampara</option>
+                                <option value="1">Termometro</option>
+                            </select>
+                            <label>Tipo de dispositivo</label>
+                        </div>
+                        <div class="switch col s6">
+                            <label>
+                                Off
+                                <input id="state" type="checkbox">
+                                <span class="lever"></span>
+                                On
+                            </label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col s12">
+                            <button class="btn waves-effect waves-light" type="button" id="btnGuardar"
+                                style="width: 100%;">Guardar</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="row">
+                <div class="col s12 m12 l12 xl12">
                     <h2>Dispositivos ya cargados</h2>
                     <ul id="dFormulario" class="collection">
 
@@ -37,14 +79,12 @@
                 </div>
             </div>
             <div class="row">
-                <div class="input-field col s12 m12 l12 xl12">
-                    <textarea id="textarea_1" class="materialize-textarea" style="height: 150px;" readonly></textarea>
-                </div>
                 <div class="col s4 m4 l2 xl2">
-                    <button class="btn waves-effect waves-light button-view" name="hello_button"
-                        id="btn">Consultar</button>
+                    <button class="btn waves-effect waves-light button-view" name="hello_button" id="btn">Consultar</button>
                 </div>
             </div>
+
+        </div>
     </main>
     <!-- Page Footer -->
     <footer class="page-footer" style="background-color:#124580">
