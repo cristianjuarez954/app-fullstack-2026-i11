@@ -11,11 +11,21 @@ class Main implements ResponseListener {
             let ul: HTMLElement|null = document.getElementById("dTableBody");
             if(!ul) return;
             let devices: Array<Device> = JSON.parse(result);
-            for (let s of devices) ul.innerHTML += "<tr><td>" + s.name + "</td><td>" + s.description + "</td><td>" + s.type + "</td><td>" + s.state + "</td></tr>";
+            for (let s of devices) ul.innerHTML += `
+            <tr>
+                <td>${s.name}</td>
+                <td>${s.description}</td>
+                <td>${s.type}</td>
+                <td>${s.state}</td>
+                <td>
+                    <a class="btn-floating btn-small waves-effect waves-light red"><i class="material-icons">delete</i></a>
+                    <a class="btn-floating btn-small waves-effect waves-light green"><i class="material-icons">edit</i></a>
+                </td>
+            </tr>`;
             ul.innerHTML += `
                 <tr>
-                    <td class="center" colspan="4">
-                        <a class="btn-floating btn-small waves-effect waves-light red"><i class="material-icons">add</i></a>
+                    <td class="center" colspan="5">
+                        <a class="btn-floating btn-small modal-trigger waves-effect waves-light green" href="#modal1"><i class="material-icons">add</i></a>
                     </td>
                 </tr>`
         } else {

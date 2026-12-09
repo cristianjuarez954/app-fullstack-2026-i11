@@ -26,6 +26,8 @@
         </nav>
         <!-- Page Body -->
         <div class="container">
+            <!-- Formulario de carga de dispositivo -->
+            <!--
             <div class="row">
 
                 <form class="col s12">
@@ -66,6 +68,8 @@
                     </div>
                 </form>
             </div>
+            -->
+            <!-- Tabla de dispositivos cargados -->
             <div class="row">
                 <div class="col s12 m12 l12 xl12">
                     <h2>Dispositivos ya cargados - V2</h2>
@@ -76,6 +80,7 @@
                                 <th>Descripción</th>
                                 <th>Tipo</th>
                                 <th>Estado</th>
+                                <th>Acciones</th>
                             </tr>
                         </thead>
                         <tbody id="dTableBody">     
@@ -106,7 +111,46 @@
     </footer>
     <!--JavaScript at end of body for optimized loading-->
     <!-- Modal Structure -->
-
+    <div id="modal1" class="modal bottom-sheet">
+        <div class="modal-content">
+            <form class="col s12">
+                <h2>Formulario de carga de dispositivos</h2>
+                <div class="row">
+                    <div class="input-field col s12">
+                        <input id="name" type="text" class="validate">
+                        <label for="name">Nombre</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="input-field col s12">
+                        <textarea id="description" class="materialize-textarea"></textarea>
+                        <label for="description">Descripción</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="input-field col s6">
+                        <select>
+                            <option value="" disabled selected>Elija el tipo de dispositivo</option>
+                            <option value="0">Lampara</option>
+                            <option value="1">Termometro</option>
+                        </select>
+                        <label>Tipo de dispositivo</label>
+                    </div>
+                    <div class="input-field col s6">
+                        <p class="range-field">
+                            <input type="range" id="state" min="0" max="100" />
+                        </p>
+                        <label>Estado del dispositivo</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col s12">
+                        <button class="btn waves-effect waves-light" type="button" id="btnGuardar"
+                            style="width: 100%;">Guardar</button>
+                    </div>
+                </div>
+            </form>
+        </div>
     </div>
 </body>
 
