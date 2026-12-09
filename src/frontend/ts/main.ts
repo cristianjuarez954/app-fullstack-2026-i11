@@ -1,9 +1,7 @@
 class Main implements EventListenerObject, ResponseListener {
-    public persona: Persona;
     public fw: FrameWork;
 
     constructor() {
-        this.persona = new Persona("Matias", "Ramos", 321321);
         this.fw = new FrameWork();
     }
 
@@ -26,7 +24,8 @@ class Main implements EventListenerObject, ResponseListener {
     handlerResponse(status: number, resutl: string): void {
 
         if (status == 200) {
-            let ul: HTMLElement = document.getElementById("dFormulario");
+            let ul: HTMLElement|null = document.getElementById("dFormulario");
+            if(!ul) return;
             let devices: Array<Device> = JSON.parse(resutl);
             let htmlTypes: Array<string> = [`<img src="./static/images/window.png" alt="" class="circle">`,`<img src="./static/images/lightbulb.png" alt="" class="circle">`];
             for (let s of devices) {
@@ -51,7 +50,8 @@ class Main implements EventListenerObject, ResponseListener {
             }
 
             for (let s of devices) {
-                let cbSwitch: HTMLInputElement = document.getElementById("cb_" + s.id);
+                let cbSwitch: HTMLInputElement|null = document.getElementById("cb_" + s.id) as HTMLInputElement|null;
+                if(!cbSwitch) continue;
                 cbSwitch.addEventListener("click", this);
             }
         } else {
@@ -85,16 +85,16 @@ class Main implements EventListenerObject, ResponseListener {
 }
 
 
-declare var M;
+declare var M:any;
 window.addEventListener("load", () => {
     let miClase: Main = new Main();
-    let boton: HTMLInputElement = document.getElementById("btn");
-    boton.addEventListener("click", miClase);
+    let boton: HTMLInputElement|null = document.getElementById("btn") as HTMLInputElement|null;
+    if(boton) boton.addEventListener("click", miClase);
 
-    let btnGuardar: HTMLInputElement = document.getElementById("btnGuardar");
-    btnGuardar.addEventListener("click", miClase);
+    let btnGuardar: HTMLInputElement|null = document.getElementById("btnGuardar") as HTMLInputElement|null;
+    if(btnGuardar) btnGuardar.addEventListener("click", miClase);
 
-    let modal: HTMLElement = document.getElementById("modal1");
+    let modal: HTMLInputElement|null = document.getElementById("modal1") as HTMLInputElement|null;
     M.Modal.init(modal, null);
 
     let selects: NodeListOf<HTMLSelectElement> = document.querySelectorAll('select');
