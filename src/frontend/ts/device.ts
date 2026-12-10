@@ -5,6 +5,7 @@ function updateDeviceTable(result: string): void {
   ul.innerHTML = "";
   for (let s of devices) ul.innerHTML += `
   <tr>
+      <td>${s.id}</td>
       <td>${s.name}</td>
       <td>${s.description}</td>
       <td>${s.type}</td>
@@ -26,10 +27,10 @@ class Device implements ResponseListener {
   public id: number;
   public name: string;
   public description: string;
-  public state: boolean;
+  public state: number;
   public type: number;
   
-  constructor(id:number = 0, name:string = "", description:string = "", state:boolean = false, type:number = 0) {
+  constructor(id:number = 0, name:string = "", description:string = "", state:number = 0, type:number = 0) {
     this.id = id;
     this.name = name;
     this.description = description;
@@ -40,7 +41,6 @@ class Device implements ResponseListener {
   handlerResponse(status: number, result: string): void {
     if (status == 200) {
       console.log("Operación correcta");
-      updateDeviceTable(result);
     } else {
       console.log("Algo salio mal " + status);
     }

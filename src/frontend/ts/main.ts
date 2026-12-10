@@ -19,13 +19,15 @@ class Main implements ResponseListener {
     }
 
     public createDevice(): void {
+        let fw: FrameWork = new FrameWork();
         let name: HTMLInputElement|null = document.getElementById("name") as HTMLInputElement|null;
         let description: HTMLInputElement|null = document.getElementById("description") as HTMLInputElement|null;
         let state: HTMLInputElement|null = document.getElementById("state") as HTMLInputElement|null;
         let type: HTMLSelectElement|null = document.getElementById("type") as HTMLSelectElement|null;
 
-        let device: Device = new Device(0, name?.value || "", description?.value || "", state?.checked || false, parseInt(type?.value || "0"));
+        let device: Device = new Device(0, name?.value || "", description?.value || "", parseInt(state?.value || "0"), parseInt(type?.value || "0"));
         device.create();
+        fw.ejecutarRequest("GET", "http://localhost:8000/devices", new Main());
     }
 
     public deleteDevice(): void {
