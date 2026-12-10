@@ -153,6 +153,53 @@
             </form>
         </div>
     </div>
+    <div id="modal2" class="modal bottom-sheet">
+        <div class="modal-content">
+            <form class="col s12">
+                <h2>Formulario de edición de dispositivo seleccionado</h2>
+                <div class="row">
+                    <div class="input-field col s12">
+                        <input id="id" type="text" class="validate" disabled>
+                        <label for="id">ID</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="input-field col s12">
+                        <input id="name_edit" type="text" class="validate">
+                        <label for="name_edit">Nombre</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="input-field col s12">
+                        <textarea id="description_edit" class="materialize-textarea"></textarea>
+                        <label for="description_edit">Descripción</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="input-field col s6">
+                        <select id="type_edit">
+                            <option value="" disabled selected>Elija el tipo de dispositivo</option>
+                            <option value="0">Lampara</option>
+                            <option value="1">Termometro</option>
+                        </select>
+                        <label>Tipo de dispositivo</label>
+                    </div>
+                    <div class="input-field col s6">
+                        <p class="range-field">
+                            <input type="range" id="state_edit" min="0" max="100" />
+                        </p>
+                        <label>Estado del dispositivo</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col s12">
+                        <button class="btn waves-effect waves-light" type="button" id="btnEdit"
+                            style="width: 100%;">Guardar</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
 </body>
 
 </html>

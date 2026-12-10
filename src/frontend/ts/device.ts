@@ -4,23 +4,31 @@ function updateDeviceTable(result: string): void {
   let devices: Array<Device> = JSON.parse(result);
   ul.innerHTML = "";
   for (let s of devices) ul.innerHTML += `
-  <tr>
-      <td>${s.id}</td>
-      <td>${s.name}</td>
-      <td>${s.description}</td>
-      <td>${s.type}</td>
-      <td>${s.state}</td>
-      <td>
-          <a class="btn-floating btn-small waves-effect waves-light red"><i class="material-icons">delete</i></a>
-          <a class="btn-floating btn-small waves-effect waves-light green"><i class="material-icons">edit</i></a>
-      </td>
-  </tr>`;
+    <tr>
+        <td>${s.id}</td>
+        <td id="name_${s.id}">${s.name}</td>
+        <td id="description_${s.id}">${s.description}</td>
+        <td id="type_${s.id}">${s.type}</td>
+        <td id="state_${s.id}">${s.state}</td>
+        <td>
+            <a id="delete_${s.id}" miAttr="${s.id}" class="btn-floating btn-small waves-effect waves-light red"><i class="material-icons" miAttr="${s.id}">delete</i></a>
+            <a id="edit_${s.id}" miAttr="${s.id}" class="btn-floating btn-small waves-effect waves-light green"><i class="material-icons" miAttr="${s.id}">edit</i></a>
+        </td>
+    </tr>
+  `;
   ul.innerHTML += `
       <tr>
           <td class="center" colspan="5">
               <a class="btn-floating btn-small modal-trigger waves-effect waves-light green" href="#modal1"><i class="material-icons">add</i></a>
           </td>
-      </tr>`
+      </tr>
+  `;
+  for (let s of devices) {
+    let btnDelete: HTMLElement|null = document.getElementById("delete_"+s.id);
+    if(btnDelete) btnDelete.addEventListener("click", Main.prototype.deleteDevice);
+    let btnEdit: HTMLElement|null = document.getElementById("edit_"+s.id);
+    if(btnEdit) btnEdit.addEventListener("click", Main.prototype.updateDeviceForm);
+  }
 }
 
 class Device implements ResponseListener {
