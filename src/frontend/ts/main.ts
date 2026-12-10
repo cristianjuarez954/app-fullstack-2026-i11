@@ -43,20 +43,20 @@ class Main implements ResponseListener {
     }
 
     public updateDevice(): void {
+        let fw: FrameWork = new FrameWork();
         let id: HTMLInputElement|null = document.getElementById("id") as HTMLInputElement|null;
         let name: HTMLInputElement|null = document.getElementById("name_edit") as HTMLInputElement|null;
         let description: HTMLInputElement|null = document.getElementById("description_edit") as HTMLInputElement|null;
         let state: HTMLInputElement|null = document.getElementById("state_edit") as HTMLInputElement|null;
         let type: HTMLSelectElement|null = document.getElementById("type_edit") as HTMLSelectElement|null;
-
+        console.log("id: "+id?.value+" name: "+name?.value+" description: "+description?.value+" state: "+state?.value+" type: "+type?.value);
         let device: Device = new Device(parseInt(id?.value || "0"), name?.value || "", description?.value || "", parseInt(state?.value || "0"), parseInt(type?.value || "0"));
         device.update();
+        fw.ejecutarRequest("GET", "http://localhost:8000/devices", new Main());
     }
 
     public updateDeviceForm(object: Event): void {
-        console.log(object);
         let elementoClick: HTMLInputElement = <HTMLInputElement>object.target;
-        console.log(elementoClick);
         let modal: HTMLElement|null = document.getElementById("modal2");
         var instance = M.Modal.getInstance(modal);
 
@@ -75,10 +75,15 @@ class Main implements ResponseListener {
         console.log("id: "+id+" name: "+name?.innerText+" description: "+description?.innerText+" state: "+state?.innerText+" type: "+type?.innerText);
 
         id_edit!.value = id || "";
+        id_edit!.nextElementSibling!.classList.add("active");
         name_edit!.value = name?.innerText || "";
+        name_edit!.nextElementSibling!.classList.add("active");
         description_edit!.value = description?.innerText || "";
+        description_edit!.nextElementSibling!.classList.add("active");
         state_edit!.value = state?.innerText || "";
         type_edit!.value = type?.innerText || "";
+        type_edit!.options[parseInt(type?.innerText || "0")+1].selected = true;
+        M.FormSelect.init(type_edit);
 
         instance.open();
     }

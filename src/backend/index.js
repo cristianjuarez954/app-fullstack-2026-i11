@@ -49,6 +49,7 @@ app.post('/devices/', function(req, res, next) {
 
 app.put('/devices/:id', function(req, res, next) {
     var device = req.body;
+    console.log("id: "+req.params.id+" name: "+device.name+" description: "+device.description+" state: "+device.state+" type: "+device.type);
     connection.query("UPDATE Devices SET name=?, description=?, state=?, type=? WHERE id=?", [device.name, device.description, device.state, device.type, req.params.id], function(error,respuesta,campos){
         if(error!=null){
             res.status(500).send({mensaje:"No funciono la consulta "+error})
