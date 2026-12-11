@@ -2,20 +2,16 @@
     <img src="doc/gotoiot-logo.png" alt="logo" title="Goto IoT" align="right" width="60" height="60" />
 </a>
 
-Web App Full Stack Base
-=======================
+Web App Full Stack
+===================
 
-*Ayudaría mucho si apoyaras este proyecto con una ⭐ en Github!*
+Este proyecto es una aplicación web fullstack básica que se ejecuta sobre el ecosistema `Docker`. Está compuesta por un compilador de `TypeScript` que te permite utilizar este superset de JavaScript para poder programar un `cliente web`. También tiene un servicio en `NodeJS` que te permite ejecutar código en backend y al mismo tiempo disponibilizar el código del cliente web para interactar con el servicio. Además tiene una `base de datos` MySQL que puede interactuar con el backend para guardar y consultar datos, y de manera adicional trae un `administrador` de base de datos para poder administrar la base en caso que lo necesites.
 
-Este proyecto es una aplicación web fullstack que se ejecuta sobre el ecosistema `Docker`. Está compuesta por un compilador de `TypeScript` que te permite utilizar este superset de JavaScript para poder programar un `cliente web`. También tiene un servicio en `NodeJS` que te permite ejecutar código en backend y al mismo tiempo disponibilizar el código del cliente web para interactar con el servicio. Además tiene una `base de datos` MySQL que puede interactuar con el backend para guardar y consultar datos, y de manera adicional trae un `administrador` de base de datos para poder administrar la base en caso que lo necesites.
+La aplicación es la culminación de la materia `Desarrollo de aplicaciones web 1` de la carrera de `especialización en internet de las cosas` y es la culminación de una serie de consignas propuestas por la materia.
 
-La aplicación IoT de base que viene con este proyecto se encarga de crear una tabla llamada `Devices` en la base de datos, y la idea es que vos puedas desarrollar el código de backend y frontend que te permita controlar desde el navegador el estado de los devices de un hogar inteligente - *como pueden ser luces, TVs, ventiladores, persianas, enchufes y otros* - y almacenar los estados de cada uno en la base de datos. 
+En esta imagen se puede ver la aplicación con los elementos iniciales cargados por el script de base de datos.
 
-Realizando estas tareas vas a a tener una aplicación fullstack IoT del mundo real que utiliza tecnologías actuales en la que un backend es capaz de interactuar con una DB para cumplir con las peticiones de control que se le mandan desde el cliente web.
-
-En esta imagen podés ver una posible implementación del cliente web que controla los artefactos del hogar.
-
-![architecture](doc/webapp-example-1.png)
+![architecture](doc/webbapp-model.png)
 
 ## Comenzando 🚀
 
@@ -35,13 +31,8 @@ Continua con la descarga del código cuando tengas las dependencias instaladas y
 
 ### Descargar el código
 
-Para descargar el código, lo más conveniente es que realices un `fork` de este proyecto a tu cuenta personal haciendo click en [este link](https://github.com/gotoiot/app-fullstack-base/fork). Una vez que ya tengas el fork a tu cuenta, descargalo con este comando (acordate de poner tu usuario en el link):
-
-```
-git clone https://github.com/USER/app-fullstack-base.git
-```
-
-> En caso que no tengas una cuenta en Github podes clonar directamente este repo.
+Se puede clonar el repositorio o descargarlo en github. De no estar leyendo este readme desde github este es el [repositorio](https://github.com/cristianjuarez954/app-fullstack-2026-i11)
+En caso de querer buscar la base del cual se realizo el fork clonar o descargar [repositorio](https://github.com/mramos88/app-fullstack-base-2026-i11)
 
 ### Ejecutar la aplicación
 
@@ -54,8 +45,6 @@ Si pudiste acceder al cliente web y al administrador significa que la aplicació
 > Si te aparece un error la primera vez que corres la app, deteńe el proceso y volvé a iniciarla. Esto es debido a que el backend espera que la DB esté creada al iniciar, y en la primera ejecución puede no alcanzar a crearse. A partir de la segunda vez el problema queda solucionado.
 
 </details>
-
-Continuá explorando el proyecto una vez que lo tengas funcionando.
 
 ## Configuraciones de funcionamiento 🔩
 
@@ -103,6 +92,8 @@ El cliente web es una Single Page Application que se comunica con el servicio en
 
 El servicio en **NodeJS** posee distintos endpoints para comunicarse con el cliente web mediante requests HTTP enviando **JSON** en cada transacción. Procesando estos requests es capaz de comunicarse con la base de datos para consultar y controlar el estado de los dispositivos, y devolverle una respuesta al cliente web también en formato JSON. Así mismo el servicio es capaz de servir el código del cliente web.
 
+Podes encontrar las APIs en el readme dedicado para eso o bajarte la colección de postman y probarlas por tu cuenta.
+
 ### La base de datos
 
 La base de datos se comunica con el servicio de NodeJS y permite almacenar el estado de los dispositivos en la tabla **Devices**. Ejecuta un motor **MySQL versión 5.7** y permite que la comunicación con sus clientes pueda realizarse usando usuario y contraseña en texto plano. En versiones posteriores es necesario brindar claves de acceso, por este motivo la versión 5.7 es bastante utilizada para fases de desarrollo.
@@ -146,8 +137,6 @@ En la siguiente ilustración podés ver cómo está organizado el proyecto para 
 ├── LICENSE.md                  # licencia del proyecto
 ```
 
-> No olvides ir poniendo tus cambios en el archivo `CHANGELOG.md` a medida que avanzas en el proyecto.
-
 </details>
 
 ## Detalles de implementación 💻
@@ -156,46 +145,39 @@ En esta sección podés ver los detalles específicos de funcionamiento del cód
 
 <details><summary><b>Mira los detalles de implementación</b></summary><br>
 
+
 ### Agregar un dispositivo
 
-Completá los pasos para agregar un dispositivo desde el cliente web.
+Apretando el + al final de la tabla podes acceder al formulario de creación de dispositivo. Completando lo que pide y apretando Guardar se crea un nuevo dispositivo.
+Luego de apretar guardar, aunque todo es transparente para el usuario, el código TypeScript levanta los datos del formulario, llama a la API de carga de dispositivo, actualiza la tabla si la respuesta es correcta desde el backend y cierra el modal con el formulario.
+
+### Editar un dispositivo
+
+Aprentando el lapiz se abre el formulario de edición. Allí lo que ocurre en TypeScript es que el formulario se completa con los datos actuales del dispositivo seleccionado para que el usuario pueda modificar lo que quiera sin volver a la tabla; además se trae el ID como campo inmodificable porque es el que nos referencia que dispositivo vamos a modificar.
+Por ultimo completando el formulario y apretando guardar funciona igual que la creación del dispositivo solo que llama a la API encarga de actualizar la información de un dispositivo existente.
+
+### Eliminar un dispositivo
+
+Aprentando el tacho, nuestro código TypeScript detecta el ID del dispositivo a eliminar y llama a la API correspondiente para hacerlo.
+
+### Listar dispositivos cargados
+
+Se opto porque esta opción ocurra automaticamente sin intervención del usuario. Cuando se carga la página o ocurre una acción relacionada a dispositivos (creación, eliminación o edición) nuestro código TypeScript llama a la API que trae los dispositivos y los formatea en la tabla con HTML.
 
 ### Frontend
 
-Completá todos los detalles sobre cómo armaste el frontend, sus interacciones, etc.
+Se utilizaron las siguientes estructura del framework materialize para poder completar todas las acciones descriptas anteriormente:
+- [Tabla de materialize](https://materializecss.com/table.html): Se utliza para listar los dispositivos en un formato simple y conocido. La lógica para traer los dispositivos y agregarlos a la tabla se hace con TypeScript llamando al endpoint del backend que lista los dispositivos.
+- [Botón floatante](https://materializecss.com/buttons.html) y [iconos](https://materializecss.com/icons.html): Simbolizan las acciones que uno puede realizar sobre un dispositivo, en este caso son 3 y son parte del crud. Uno puede crear un dispositivo, editarlo o eliminarlo con los botones e iconos correspondientes. A la hora de crear y editar los botones abren modales, esta lógica se hace por TypeScript.
+- [Modales](https://materializecss.com/modals.html): Aca se colocan los formularios para que no esten tirados de forma desprolija por toda la página. Deben inicializarse con TypeScript y el código allí define cuando aparecen y cuando desaparecen.
+- Formularios: Se utilizaron los componentes [cuadros de texto](https://materializecss.com/text-inputs.html), [selectores](https://materializecss.com/select.html) y [rangos](https://materializecss.com/range.html). Cada uno cumple la función de que el usuario complete de una manera graficamente descriptiva el campo para el que son usados.
 
-### Backend
+### APIs
 
-Completá todos los detalles de funcionamiento sobre el backend, sus interacciones con el cliente web, la base de datos, etc.
+Ver [detalle de APIs](doc/api.md) o descargar [colección](doc/APIs-postman-collection.json) e importar en postman 
 
-<details><summary><b>Ver los endpoints disponibles</b></summary><br>
-
-Completá todos los endpoints del backend con los metodos disponibles, los headers y body que recibe, lo que devuelve, ejemplos, etc.
-
-1) Devolver el estado de los dispositivos.
-
-```json
-{
-    "method": "get",
-    "request_headers": "application/json",
-    "request_body": "",
-    "response_code": 200,
-    "request_body": {
-        "devices": [
-            {
-                "id": 1,
-                "status": true,
-                "description": "Kitchen light"
-            }
-        ]
-    },
-}
-``` 
 
 </details>
-
-</details>
-
 
 ## Tecnologías utilizadas 🛠️
 
@@ -213,30 +195,9 @@ En esta sección podés ver las tecnologías más importantes utilizadas.
 
 </details>
 
-## Contribuir 🖇️
+## Reconocimiento al proyecto base
 
-Si estás interesado en el proyecto y te gustaría sumar fuerzas para que siga creciendo y mejorando, podés abrir un hilo de discusión para charlar tus propuestas en [este link](https://github.com/gotoiot/app-fullstack-base/issues/new). Así mismo podés leer el archivo [Contribuir.md](https://github.com/gotoiot/gotoiot-doc/wiki/Contribuir) de nuestra Wiki donde están bien explicados los pasos para que puedas enviarnos pull requests.
-
-## Sobre Goto IoT 📖
-
-Goto IoT es una plataforma que publica material y proyectos de código abierto bien documentados junto a una comunidad libre que colabora y promueve el conocimiento sobre IoT entre sus miembros. Acá podés ver los links más importantes:
-
-* **[Sitio web](https://www.gotoiot.com/):** Donde se publican los artículos y proyectos sobre IoT. 
-* **[Github de Goto IoT:](https://github.com/gotoiot)** Donde están alojados los proyectos para descargar y utilizar. 
-* **[Comunidad de Goto IoT:](https://groups.google.com/g/gotoiot)** Donde los miembros de la comunidad intercambian información e ideas, realizan consultas, solucionan problemas y comparten novedades.
-* **[Twitter de Goto IoT:](https://twitter.com/gotoiot)** Donde se publican las novedades del sitio y temas relacionados con IoT.
-* **[Wiki de Goto IoT:](https://github.com/gotoiot/doc/wiki)** Donde hay información de desarrollo complementaria para ampliar el contexto.
-
-## Muestas de agradecimiento 🎁
-
-Si te gustó este proyecto y quisieras apoyarlo, cualquiera de estas acciones estaría más que bien para nosotros:
-
-* Apoyar este proyecto con una ⭐ en Github para llegar a más personas.
-* Sumarte a [nuestra comunidad](https://groups.google.com/g/gotoiot) abierta y dejar un feedback sobre qué te pareció el proyecto.
-* [Seguirnos en twitter](https://github.com/gotoiot/doc/wiki) y dejar algún comentario o like.
-* Compartir este proyecto con otras personas.
-
-## Autores 👥
+### Autores 👥
 
 Las colaboraciones principales fueron realizadas por:
 
@@ -246,7 +207,7 @@ Las colaboraciones principales fueron realizadas por:
 
 También podés mirar todas las personas que han participado en la [lista completa de contribuyentes](https://github.com/###/contributors).
 
-## Licencia 📄
+### Licencia 📄
 
 Este proyecto está bajo Licencia ([MIT](https://choosealicense.com/licenses/mit/)). Podés ver el archivo [LICENSE.md](LICENSE.md) para más detalles sobre el uso de este material.
 

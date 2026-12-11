@@ -30,6 +30,10 @@ class Main implements ResponseListener {
         let device: Device = new Device(0, name?.value || "", description?.value || "", parseInt(state?.value || "0"), parseInt(type?.value || "0"));
         device.create();
         fw.ejecutarRequest("GET", "http://localhost:8000/devices", new Main());
+
+        let modal: HTMLElement|null = document.getElementById("modal1");
+        var instance = M.Modal.getInstance(modal);
+        instance.close();
     }
 
     public deleteDevice(object: Event): void {
@@ -53,6 +57,10 @@ class Main implements ResponseListener {
         let device: Device = new Device(parseInt(id?.value || "0"), name?.value || "", description?.value || "", parseInt(state?.value || "0"), parseInt(type?.value || "0"));
         device.update();
         fw.ejecutarRequest("GET", "http://localhost:8000/devices", new Main());
+
+        let modal: HTMLElement|null = document.getElementById("modal2");
+        var instance = M.Modal.getInstance(modal);
+        instance.close();
     }
 
     public updateDeviceForm(object: Event): void {

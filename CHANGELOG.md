@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/) and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## 2.3.0
+
+* Project modification
+    * Change the TypeScript internal structure
+    * Change the design for a table enabling all CRUD actions from frontend
+    * Adds CRUD APIs for backend
+    * Change readme to adjust to class project
 
 ## 2.2.0
 
